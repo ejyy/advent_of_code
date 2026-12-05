@@ -17,15 +17,18 @@ for row_k, row_v in enumerate(input):
             # Find all subsequent '#' on that row
             for new_column in range(column_k + 1, len(input[0])):
                 if row_v[new_column] == '#':
-                    # Check (at correct spacing) LL, LR; if both true, is a valid square
+                    # Compute difference between current and subsequent '#'
                     delta = new_column - column_k
 
                     # Out of bounds checking
                     if check_oob(row_k + delta, column_k) or check_oob(row_k + delta, column_k + delta):
                         continue
 
+                    # If LL and LR both '#', then square is valid
                     if input[row_k + delta][column_k] == '#' and input[row_k + delta][column_k + delta] == '#':
                         part1 += 1
+
+# Part 2 - need to think in vectors relative to every other point
 
 print("Part 1:", part1)
 print("Part 2:", part2)
