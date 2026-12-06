@@ -34,8 +34,25 @@ for row_k, row_v in enumerate(input):
 # Part 2 - need to think in vectors relative to every other point
 for i in range(len(coordinates)):
     for j in range(i + 1, len(coordinates)):
-        vector = tuple(x - y for x, y in zip(coordinates[j], coordinates[i]))
-        print(coordinates[i], " -> ", coordinates[j], "Vec: ", vector)
+        # Pick two trees
+        row_i, column_i = coordinates[i]
+        row_j, column_j = coordinates[j]
+
+        # Calculate vector A -> B
+        delta_row = row_j - row_i
+        delta_column = column_j - column_i
+
+        # Try both 90-degree rotations (pair of points can form a square on either side of the line connecting them)
+        rotations = [(-delta_column, delta_row), (delta_column, -delta_row)]
+
+        for rotated_row, rotated_column in rotations:
+            # Calculate remaining two corners
+            row_k, column_k = row_i + rotated_row, column_i + rotated_column
+            row_l, column_l = row_j + rotated_row, column_j + rotated_column
+
+            # Check whether both corners contain trees
+            if (row_k, column_k) in coordinates and (row_l, column_l) in coordinates:
+                part2 += 1
 
 print("Part 1:", part1)
-print("Part 2:", part2)
+print("Part 2:", part2 // 4) # Each side counted, so divide by 4
