@@ -1,7 +1,7 @@
 part1 = 0
 part2 = 0
 
-# Parse the input file, splitting into chars for first line
+# Parse the input file
 input = [line.strip() for line in open("day_03_input.txt", 'r')]
 
 # Out-of-bounds checker (ensure not going beyond index of input grid)
