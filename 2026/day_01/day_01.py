@@ -11,7 +11,7 @@ input = [line.strip() for line in open("day_01_input.txt", 'r')]
 most_common = [int(item[0]) for item in Counter(input).most_common()]
 
 # Multiply 3 most common items together
-part1 = math.prod(most_common[0:3])
+part1 = math.prod(most_common[:3])
 
 # Multiply 3 least common items together
 part2 = math.prod(most_common[-3:])
